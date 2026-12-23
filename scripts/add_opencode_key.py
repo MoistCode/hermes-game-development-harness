@@ -9,7 +9,6 @@ or double-click add-opencode-key.cmd next to the repo root.
 Re-running is safe: it replaces an existing OPENCODE_GO_API_KEY line
 instead of adding a duplicate.
 """
-import getpass
 import os
 import sys
 import urllib.error
@@ -67,17 +66,34 @@ def check_key(key: str):
         return None, str(e)
 
 
-def main() -> int:
+def _clean(raw: str) -> str:
+    # strip control chars (pasted CR/LF/tabs), whitespace, and wrapping quotes
+    return "".join(ch for ch in raw if ch >= " ").strip().strip('"').strip("'")
+
+
+def read_key() -> str:
     print("Hermes game studio — OpenCode Go key setup")
-    print("Paste your OpenCode Go API key below (it is not echoed), then Enter.")
-    try:
-        key = getpass.getpass("OpenCode Go API key: ").strip()
-    except (EOFError, KeyboardInterrupt):
-        print("\nCancelled.")
-        return 1
-    key = key.strip().strip('"').strip("'")
+    print("Paste your OpenCode Go API key below, then press Enter. It is shown")
+    print("as you paste so you can see it landed; nothing is sent to chat.")
+    while True:
+        try:
+            raw = input("OpenCode Go API key: ")
+        except (EOFError, KeyboardInterrupt):
+            return ""
+        key = _clean(raw)
+        if not key:
+            print("Nothing pasted — try again (Ctrl+C to cancel).")
+            continue
+        if len(key) < 10:
+            print(f"That looks too short ({len(key)} chars) — the paste may not have landed. Try again.")
+            continue
+        return key
+
+
+def main() -> int:
+    key = read_key()
     if not key:
-        print("No key entered — nothing changed.")
+        print("Cancelled — nothing changed.")
         return 1
 
     files = env_files()
