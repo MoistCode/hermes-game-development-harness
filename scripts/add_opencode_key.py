@@ -56,7 +56,12 @@ def upsert_env(path: Path, key: str, value: str) -> None:
 
 def check_key(key: str):
     """Best-effort verification against the OpenCode Go models endpoint."""
-    req = urllib.request.Request(CHECK_URL, headers={"Authorization": f"Bearer {key}"})
+    req = urllib.request.Request(CHECK_URL, headers={
+        "Authorization": f"Bearer {key}",
+        "Accept": "application/json",
+        # a browser-y UA: the default Python UA gets blocked (403) by the CDN
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+    })
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             return True, f"HTTP {resp.status}"
