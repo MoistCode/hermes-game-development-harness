@@ -1,0 +1,70 @@
+{
+  "_comment": "Studio roster manifest. Edit this to add/change agents, then run scripts/setup_roster.py.",
+  "settings": {
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "provider": "openrouter",
+    "reasoning_effort": "high"
+  },
+  "agents": [
+    {
+      "profile": "studio-director",
+      "display_name": "Studio Director",
+      "description": "Your single point of contact. Translates your intent into game-dev language and routes work to the studio.",
+      "soul": "souls/orchestrator-studio-director.md"
+    },
+    {
+      "profile": "game-designer",
+      "display_name": "Game Designer",
+      "description": "Core loops, mechanics, economy, progression.",
+      "soul": "souls/game-designer.md"
+    },
+    {
+      "profile": "world-builder",
+      "display_name": "World Builder",
+      "description": "Setting, lore, factions, quests.",
+      "soul": "souls/world-builder.md"
+    },
+    {
+      "profile": "combat-designer",
+      "display_name": "Combat Designer",
+      "description": "Combat feel, enemies, balance tables.",
+      "soul": "souls/combat-designer.md"
+    },
+    {
+      "profile": "sound-designer",
+      "display_name": "Sound Designer",
+      "description": "Music direction, SFX, audio implementation.",
+      "soul": "souls/sound-designer.md"
+    },
+    {
+      "profile": "animator-artist",
+      "display_name": "Animator & Artist",
+      "description": "Art direction, animation, pixel art in Aseprite.",
+      "soul": "souls/animator-artist.md"
+    },
+    {
+      "profile": "tech-director",
+      "display_name": "Technical Director",
+      "description": "Unity architecture, C#, tooling, performance.",
+      "soul": "souls/technical-director.md"
+    },
+    {
+      "profile": "research-analyst",
+      "display_name": "Research Analyst",
+      "description": "The only agent that browses: deep, cited research on request.",
+      "soul": "souls/research-analyst.md"
+    },
+    {
+      "profile": "gameplay-coder",
+      "display_name": "Gameplay Programmer",
+      "description": "Implements C#/Unity work from technical specs.",
+      "soul": "souls/gameplay-coder.md"
+    },
+    {
+      "profile": "asset-operator",
+      "display_name": "Asset Operator",
+      "description": "The hands: drives Blender, Aseprite, and the Unity editor from specs.",
+      "soul": "souls/asset-operator.md"
+    }
+  ]
+}
