@@ -97,7 +97,8 @@ def apply_settings(agent, settings, dry):
     changed = False
     for key, value in (("model.default", settings["model"]),
                        ("model.provider", settings["provider"]),
-                       ("agent.reasoning_effort", settings["reasoning_effort"])):
+                       ("agent.reasoning_effort", settings["reasoning_effort"]),
+                       ("fallback_providers", json.dumps(settings.get("fallback_providers")) if settings.get("fallback_providers") else None)):
         if not value:
             continue
         if current_setting(name, key) == str(value):

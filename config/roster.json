@@ -1,9 +1,15 @@
 {
   "_comment": "Studio roster manifest. Edit this to add/change agents, then run scripts/setup_roster.py.",
   "settings": {
-    "model": "deepseek/deepseek-v4.1-flash-1214",
-    "provider": "openrouter",
-    "reasoning_effort": "high"
+    "model": "deepseek-v4.1-flash",
+    "provider": "opencode-go",
+    "reasoning_effort": "high",
+    "fallback_providers": [
+      {
+        "provider": "openrouter",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      }
+    ]
   },
   "agents": [
     {
