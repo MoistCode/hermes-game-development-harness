@@ -39,6 +39,10 @@ cd hermes-game-development-harness
 python scripts/setup_roster.py
 ```
 
+Then add your provider keys (OpenCode Go primary, CommandCode second,
+OpenRouter third) — double-click `add-opencode-key.cmd` and paste each key
+when prompted, Enter to skip one you don't use.
+
 The script is idempotent: it creates missing profiles, copies each persona
 into its profile's `SOUL.md`, sets display names, and applies the model
 settings from `config/roster.json` (deepseek/deepseek-v4.1-flash-1214 via

@@ -6,6 +6,10 @@
     "reasoning_effort": "high",
     "fallback_providers": [
       {
+        "provider": "commandcode",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      {
         "provider": "openrouter",
         "model": "deepseek/deepseek-v4.1-flash-1214"
       }
